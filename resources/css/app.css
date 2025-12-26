@@ -196,4 +196,18 @@
     .nav-tab.active {
         @apply text-primary-600 border-primary-600;
     }
+     @media print {
+        .no-print {
+            display: none !important;
+        }
+        .print-only {
+            display: block !important;
+        }
+        body {
+            font-size: 11pt;
+        }
+        table {
+            font-size: 9pt;
+        }
+    }
 }

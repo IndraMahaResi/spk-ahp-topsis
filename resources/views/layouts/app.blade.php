@@ -8,7 +8,7 @@
 
     <!-- Vite untuk load CSS dan JS -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,16 +62,34 @@
             class="sidebar fixed md:relative z-40 w-64 transform transition-transform duration-300 ease-in-out md:translate-x-0 md:flex md:flex-shrink-0">
 
             <div class="flex flex-col flex-1 pt-8 pb-4">
-                <!-- Logo -->
                 <div class="flex items-center justify-center px-4 mb-8">
                     <div class="flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-lg bg-primary-700 flex items-center justify-center">
-                            <i class="fas fa-chart-line text-white text-xl"></i>
+
+                        <!-- Logo -->
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 
+                    flex items-center justify-center shadow-md">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 400 420"
+                                fill="none"
+                                width="28"
+                                height="28">
+                                <path d="M200 30 L370 300 L30 300 Z" stroke="#ffffff" stroke-width="18" stroke-linejoin="round" />
+                                <path d="M200 90 L300 260 L100 260 Z" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" />
+                                <path d="M200 140 L250 230 L150 230 Z" stroke="#ffffff" stroke-width="10" stroke-linejoin="round" />
+                            </svg>
                         </div>
-                        <div>
-                            <h1 class="text-xl font-bold text-white">SPK AHP-TOPSIS</h1>
-                            <p class="text-primary-200 text-xs">Decision Support System</p>
+
+                        <!-- Text -->
+                        <div class="leading-tight">
+                            <h1 class="text-lg font-bold text-white tracking-tight">
+                                SPK AHP–TOPSIS
+                            </h1>
+                            <p class="text-blue-200 text-xs tracking-wide uppercase">
+                                Decision Support System
+                            </p>
                         </div>
+
                     </div>
                 </div>
 
@@ -126,6 +144,12 @@
                         Hasil & Ranking
                     </a>
 
+                    {{-- Tambahkan di sidebar --}}
+                    <a href="{{ route('reset.index') }}"
+                        class="flex items-center px-3 py-2 text-sm rounded-md text-red-200 hover:bg-red-900/20 hover:text-red-100">
+                        <i class="fas fa-redo w-5 mr-3"></i>
+                        Reset Data
+                    </a>
                     <!-- Divider -->
                     <div class="border-t border-primary-700 my-4"></div>
 

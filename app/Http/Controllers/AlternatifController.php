@@ -5,26 +5,45 @@ namespace App\Http\Controllers;
 use App\Models\Alternatif;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Kriteria;
 
 class AlternatifController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $user = Auth::user();
 
-        $alternatif = Alternatif::where('user_id', $user->id)
-            ->orderBy('id', 'desc')
-            ->paginate(10);
+        $search = $request->input('search');
+        $status = $request->input('status');
 
-        $totalAlternatif = $alternatif->total();
+        $alternatifs = Alternatif::where('user_id', $user->id)
+            ->when($search, function ($query, $search) {
+                return $query->where(function ($q) use ($search) {
+                    $q->where('kode', 'like', "%{$search}%")
+                        ->orWhere('nama', 'like', "%{$search}%");
+                });
+            })
+            ->when($status, function ($query, $status) {
+                return $query->where('status', $status);
+            })
+            ->orderBy('id', 'desc')
+            ->paginate(10)
+            ->withQueryString(); // Keep query string for pagination
+
+        // Count statistics
+        $totalAlternatif = Alternatif::where('user_id', $user->id)->count();
+        $aktifCount = Alternatif::where('user_id', $user->id)
+            ->where('status', 'aktif')
+            ->count();
+        $nonaktifCount = $totalAlternatif - $aktifCount;
 
         return view('alternatif.index', compact(
-            'alternatif',
-            'totalAlternatif'
+            'alternatifs',
+            'totalAlternatif',
+            'aktifCount',
+            'nonaktifCount'
         ));
     }
-
-
     public function create()
     {
         return view('alternatif.create');

@@ -6,7 +6,10 @@ use App\Models\Kriteria;
 use App\Models\PerbandinganKriteria;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Support\Facades\DB;
+use App\Models\Nilai;
+use App\Models\Hasil;
+ 
 class AHPController extends Controller
 {
     public function index()
@@ -237,5 +240,33 @@ class AHPController extends Controller
 
         return redirect()->route('ahp.hitung')
             ->with('success', 'Perbandingan berhasil disimpan. Menghitung bobot...');
+    }
+
+    public function reset(Request $request)
+    {
+        $user = Auth::user();
+
+        DB::beginTransaction();
+        try {
+            // 1. Hapus semua perbandingan kriteria
+            PerbandinganKriteria::where('user_id', $user->id)->delete();
+
+            // 2. Reset bobot kriteria ke null
+            Kriteria::where('user_id', $user->id)->update(['bobot' => null]);
+
+            // 3. Hapus nilai TOPSIS yang terkait
+            Nilai::where('user_id', $user->id)->delete();
+
+            // 4. Hapus hasil perhitungan
+            Hasil::where('user_id', $user->id)->delete();
+
+            DB::commit();
+
+            return redirect()->route('ahp.index')
+                ->with('success', '✅ Semua data perbandingan, bobot, nilai, dan hasil telah direset!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', '❌ Gagal mereset data: ' . $e->getMessage());
+        }
     }
 }
